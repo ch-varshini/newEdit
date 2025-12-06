@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Talk & Type Editor</title>
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <div class="page">
+    <h1>Talk & Type Text Editor</h1>
+
+    <div class="container">
+
+      <!-- Manual Typing -->
+      <div class="editor-section">
+        <label for="manual-text">Manual Typing / Paste Text:</label>
+
+        <div class="toolbar">
+          <button onclick="formatManual('bold')">Bold</button>
+          <button onclick="formatManual('underline')">Underline</button>
+          <button onclick="changeColor()">Change Color</button>
+          <label class="label-inline">Font Size</label>
+          <select id="font-size-select" title="Font size">
+            <option value="">-- size --</option>
+            <option value="12">12</option><option value="14">14</option>
+            <option value="16">16</option><option value="18">18</option>
+            <option value="20">20</option><option value="22">22</option>
+            <option value="24">24</option><option value="28">28</option>
+            <option value="32">32</option>
+          </select>
+
+          <label class="label-inline">Font</label>
+          <select id="font-family-select" title="Font family">
+            <option value="">-- font --</option>
+            <option value="Arial">Arial</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Verdana">Verdana</option>
+            <option value="Tahoma">Tahoma</option>
+          </select>
+        </div>
+
+        <div id="manual-text" class="editor" contenteditable="true" data-placeholder="Click here to type or paste the text..."></div>
+
+        <div class="manual-actions">
+          <button class="btn" onclick="manualEditor.innerHTML=''">Clear</button>
+          <button class="btn" onclick="saveManualText()">Save (download .txt with HTML)</button>
+        </div>
+      </div>
+
+      <!-- Voice-to-Text -->
+      <div class="editor-section">
+        <label for="voice-text">Voice Input (Speech-to-Text):</label>
+
+        <div id="voice-text" class="voice-editor" contenteditable="true" data-placeholder="Click the mic and speak..."></div>
+
+        <div class="mic-row">
+          <button id="mic-btn" class="mic-button">🎤</button>
+          <div style="flex:1;color:#ddd;">➡️ Click the mic to start/stop dictation (speech → text)</div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn" onclick="clearVoiceEditor()">Clear</button>
+          <button id="completed-btn" class="btn completed">Completed</button>
+        </div>
+
+        <div id="start-edit-container" class="start-edit-container">
+          <button id="start-edit-btn" class="btn mic">Start Editing</button>
+        </div>
+
+        <div class="voice-edit-panel" id="voice-edit-panel" aria-hidden="true">
+          <div class="voice-text-container">
+            <label>Typed Text:</label>
+            <div id="voice-text-display" class="voice-editor" contenteditable="true" data-placeholder="(After Start Editing you'll see typed text here)"></div>
+
+            <div style="margin-top:10px;">
+              <button class="btn" onclick="saveVoiceEditedText()">Save (download .txt with HTML)</button>
+            </div>
+          </div>
+
+          <div class="voice-commands-container">
+            <label>🎙 Voice Commands</label>
+            <div class="hint">
+              Use these commands (examples):<br><br>
+              • <code>bold &lt;phrase&gt;</code> — <em>bold apple</em><br>
+              • <code>underline &lt;phrase&gt;</code> — <em>underline apple</em><br>
+              • <code>make &lt;phrase&gt; &lt;color&gt;</code> — <em>make apple red</em><br>
+              • <code>change fontsize to &lt;number&gt;</code> — <em>change fontsize to 20</em><br>
+              • <code>change fontstyle to &lt;font name&gt;</code> — <em>change fontstyle to Tahoma</em>
+            </div>
+
+            <div style="text-align:center;margin-top:10px;">
+              <button id="command-mic-btn" class="mic-button" disabled>🎤</button>
+            </div>
+
+            <div id="command-feedback">🎧 Waiting for command...</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="editor.js"></script>
+</body>
+</html>
